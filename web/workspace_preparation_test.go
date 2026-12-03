@@ -54,7 +54,7 @@ func TestIDEStartupReusesPreparedEnvironment(t *testing.T) {
 const assert = require('node:assert/strict');
 const { createDOM } = require('./hui_fake_dom.js');
 
-async function openIDE({ status, readOnly = false, preparation, language, editorReady, restore = false }) {
+async function openIDE({ status, readOnly = false, preparation, language = 'zh', editorReady, restore = false }) {
   const dom = createDOM();
   const { document, window } = dom;
   const host = dom.html('<div id="workbench"></div>');

@@ -13,7 +13,7 @@ This repository contains the self-hosted platform and LoopForge Local. Detailed 
 | Catalog | Public backend/frontend/product/bug-fix definitions; real script approval demo |
 | Model defaults | CLI default and operator-configured model list; CodeBuddy/Codex/Claude selection in Main Bot and LOOP roles, actor-scoped credentials |
 | Git author identity | Local account name and a non-deliverable LoopForge email; no inferred corporate affiliation |
-| Language | Translation mechanism/dictionary with public UI copy; Chinese/English preference |
+| Language | English is the default interface language; the translation mechanism/dictionary keeps a Chinese preference available for public UI copy |
 | Theme | Upstream light/dark styles; preference applied before first paint and persisted |
 | LoopForge Local | Deprecated (planned sunset, no longer actively maintained; the self-hosted platform is unaffected). Built-in workflows, host integrations, installers and tests under `local/`; guides under `docs/local/`; project policies and history at the repository root |
 

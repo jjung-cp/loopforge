@@ -3,8 +3,9 @@
   const runId = String(params.get('run') || '').trim();
   const embedded = params.get('embed') === '1';
   const host = document.getElementById('workbench') || document.body;
-  let english = false;
-  try { english = localStorage.getItem('loopforge.lang') === 'en'; } catch { /* Use the default language. */ }
+  // English is the default interface language; Chinese is an explicit choice.
+  let english = true;
+  try { english = localStorage.getItem('loopforge.lang') !== 'zh'; } catch { /* Use the default language. */ }
   document.documentElement.lang = english ? 'en' : 'zh-CN';
   const t = (zh, en) => english ? en : zh;
   const workspaceURL = `/api/runs/${encodeURIComponent(runId)}/workspace`;

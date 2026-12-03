@@ -10,7 +10,7 @@ import { WEB_ROOT, loadApp, settle } from '../lib/load-app.mjs';
 // only; the login page shows them in its own language.
 async function loginPage({ lang = 'zh', status, error, code, search = '' }) {
   const html = (await readFile(path.join(WEB_ROOT, 'login.html'), 'utf8')).replace(/<script[^>]*><\/script>/g, '');
-  const dom = new JSDOM(lang === 'en' ? html.replace('<html', '<html data-lang="en"') : html, { runScripts: 'outside-only', url: 'http://127.0.0.1/login.html' + search });
+  const dom = new JSDOM(html.replace('<html', `<html data-lang="${lang}"`), { runScripts: 'outside-only', url: 'http://127.0.0.1/login.html' + search });
   const { window } = dom;
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   const reply = (code, body) => ({ ok: code < 400, status: code, json: async () => body });
@@ -60,7 +60,7 @@ test('other server messages are still shown as returned', async () => {
 
 test('switching the language keeps the sign-up form and the typed user name', async () => {
   const html = (await readFile(path.join(WEB_ROOT, 'login.html'), 'utf8')).replace(/<script[^>]*><\/script>/g, '');
-  const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'http://127.0.0.1/login.html' });
+  const dom = new JSDOM(html.replace('<html', '<html data-lang="zh"'), { runScripts: 'outside-only', url: 'http://127.0.0.1/login.html' });
   let { window } = dom;
   window.matchMedia = () => ({ matches: true, addEventListener() {}, removeEventListener() {} });
   window.fetch = async () => ({ ok: true, status: 200, json: async () => ({ signupEnabled: true }) });

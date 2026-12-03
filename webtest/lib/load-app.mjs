@@ -194,7 +194,10 @@ class ObserverStub {
   takeRecords() { return []; }
 }
 
-export async function loadApp({ routes = [], hash = '', dispatchReady = true, origin = 'http://127.0.0.1', lang = '' } = {}) {
+// The shell renders Chinese source copy that i18n.js rewrites in English mode.
+// Most tests assert that source copy, so the harness opens the app in Chinese
+// unless a test asks for English; index.html itself now defaults to English.
+export async function loadApp({ routes = [], hash = '', dispatchReady = true, origin = 'http://127.0.0.1', lang = 'zh' } = {}) {
   const html = await readFile(path.join(WEB_ROOT, 'index.html'), 'utf8');
   const dom = new JSDOM(html, {
     runScripts: 'outside-only',
@@ -202,8 +205,9 @@ export async function loadApp({ routes = [], hash = '', dispatchReady = true, or
     url: `${origin}/${hash ? `#${hash.replace(/^#/, '')}` : ''}`,
   });
   const { window } = dom;
-  // boot.js reads the saved language before the app scripts run.
-  if (lang) window.localStorage.setItem('loopforge.lang', lang);
+  // boot.js reads the saved language before the app scripts run. An empty or
+  // unknown value means the Chinese source copy the assertions describe.
+  window.localStorage.setItem('loopforge.lang', lang === 'en' ? 'en' : 'zh');
   const router = createFetchRouter(routes);
 
   window.fetch = router.fetch;
