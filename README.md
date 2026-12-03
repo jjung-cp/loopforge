@@ -189,7 +189,7 @@ Each node declares its artifacts and dependencies, and the engine starts each st
 | **AI scheduled tasks** | Recurring agent tasks with full workspace, LOOP and MCP access; a shared market of versioned, parameterized task templates; automatic LOOP dispatch for new requirements. |
 | **Insights & cost** | Engineering metrics, business-domain reports with static HTML/SVG export, and token/cost accounting for LOOPs and conversations at public list prices. |
 | **Execution environments** | Platform workers, Docker sandboxes, or a connected local execution machine using your own tools and repositories. |
-| **Team-ready** | Password accounts, projects and members, light/dark/system themes, an OpenAPI-described HTTP and MCP API. Management pages are in English and Chinese; the chat workbench is Chinese for now. |
+| **Team-ready** | Password accounts, projects and members, light/dark/system themes, an OpenAPI-described HTTP and MCP API. The interface is English by default, with a 中/EN switch that remembers your choice. |
 
 <p align="center">
   <img src="docs/assets/readme/sops-en.svg" alt="The Templates page listing the four built-in LOOPs: backend delivery, frontend delivery, product proposal and bug fix" width="100%">

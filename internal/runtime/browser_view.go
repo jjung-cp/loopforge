@@ -151,7 +151,7 @@ func HandleBrowser(ctx context.Context, runID string, req domain.BrowserRequest)
 		}
 		return state, err
 	default:
-		return view.state(req.After), fmt.Errorf("不支持的浏览器操作 %q", req.Operation)
+		return view.state(req.After), fmt.Errorf("unsupported browser operation %q", req.Operation)
 	}
 	if !browserViewReads[req.Operation] {
 		view.mu.Lock()

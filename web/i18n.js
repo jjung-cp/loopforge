@@ -1,13 +1,14 @@
-// Runtime UI translation. The app renders Chinese copy directly; in English
-// mode this layer rewrites text nodes and a few attributes as they appear,
-// using the zh→en dictionary in i18n-en.js. Chinese mode is a no-op.
+// Runtime UI translation. English is the default interface language; the app
+// renders Chinese copy directly and this layer rewrites text nodes and a few
+// attributes as they appear, using the zh→en dictionary in i18n-en.js. Chinese
+// mode (an explicit "中" preference) is the no-op.
 (() => {
   const root = document.documentElement;
-  const lang = root.dataset.lang === 'en' ? 'en' : 'zh';
+  const lang = root.dataset.lang === 'zh' ? 'zh' : 'en';
   window.lfLang = () => lang;
   window.lfSetLang = next => {
-    const value = next === 'en' ? 'en' : 'zh';
-    const current = root.dataset.lang === 'en' ? 'en' : 'zh';
+    const value = next === 'zh' ? 'zh' : 'en';
+    const current = root.dataset.lang === 'zh' ? 'zh' : 'en';
     if (value === current || root.classList.contains('lang-leaving')) return;
     try { localStorage.setItem('loopforge.lang', value); } catch { /* A blocked store keeps the previous language after reload. */ }
     // Pages that hold unsaved input (the login form) stash it before the reload.
@@ -34,10 +35,10 @@
     }
     setTimeout(finish, 560);
   };
-  window.lfT = (zh, en) => (lang === 'en' ? en : zh);
+  window.lfT = (zh, en) => (lang === 'zh' ? zh : en === undefined ? zh : en);
 
   function bindLangSwitch() {
-    const current = root.dataset.lang === 'en' ? 'en' : 'zh';
+    const current = root.dataset.lang === 'zh' ? 'zh' : 'en';
     document.querySelectorAll('.lang-switch').forEach(group => {
       group.querySelectorAll('[data-lang-value]').forEach(btn => {
         const on = btn.dataset.langValue === current;

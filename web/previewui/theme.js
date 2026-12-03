@@ -24,9 +24,10 @@
   };
   applyTheme(resolveInitialTheme());
 
-  let lang = 'zh';
+  // English is the default interface language; Chinese is an explicit choice.
+  let lang = 'en';
   try {
-    if (localStorage.getItem('loopforge.lang') === 'en') lang = 'en';
+    if (localStorage.getItem('loopforge.lang') === 'zh') lang = 'zh';
   } catch {}
   const applyLang = nextLang => {
     if (nextLang !== 'en' && nextLang !== 'zh') return;
